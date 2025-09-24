@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-adsense-platform-account" content="ca-host-pub-2708832535381203">
+<meta name="google-adsense-platform-domain" content="wordgenerator.example.com">
+<title>Random Word Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+--primary: #4361ee;
+--primary-dark: #3a56d4;
+--secondary: #3f37c9;
+--accent: #4cc9f0;
+--light: #f8f9fa;
+--dark: #212529;
+--gray: #6c757d;
+--light-gray: #e9ecef;
+--success: #06ffa5;
+--warning: #ff9e00;
+--danger: #ff0054;
+--shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+--shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+--transition: all 0.3s ease;
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Poppins', sans-serif;
+background-color: #f5f7ff;
+color: var(--dark);
+line-height: 1.6;
+overflow-x: hidden;
+}
+
+.container {
+width: 100%;
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 20px;
+}
+
+/* Header Styles */
+header {
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+color: white;
+padding: 20px 0;
+box-shadow: var(--shadow);
+position: sticky;
+top: 0;
+z-index: 100;
+animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+from {
+transform: translateY(-100%);
+opacity: 0;
+}
+to {
+transform: translateY(0);
+opacity: 1;
+}
+}
+
+.header-content {
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 15px;
+}
+
+.logo {
+font-size: 1.8rem;
+font-weight: 700;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.logo i {
+color: var(--accent);
+}
+
+/* Ad Banner Top */
+.ad-banner-top {
+background-color: #f0f0f0;
+height: 90px;
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 10px 0;
+border-radius: 8px;
+color: var(--gray);
+font-size: 0.9rem;
+min-width: 300px;
+overflow: hidden;
+width: 100%;
+}
+
+/* Ad Banner Bottom */
+.ad-banner-bottom {
+background-color: #f0f0f0;
+height: 90px;
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 30px 0;
+border-radius: 8px;
+color: var(--gray);
+font-size: 0.9rem;
+min-width: 300px;
+overflow: hidden;
+width: 100%;
+}
+
+/* Main Content */
+main {
+padding: 30px 0;
+}
+
+.card {
+background: white;
+border-radius: 12px;
+padding: 25px;
+margin-bottom: 25px;
+box-shadow: var(--shadow);
+transition: var(--transition);
+}
+
+.card:hover {
+box-shadow: var(--shadow-lg);
+transform: translateY(-3px);
+}
+
+.card-title {
+font-size: 1.5rem;
+font-weight: 600;
+margin-bottom: 20px;
+color: var(--primary);
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+/* Form Styles */
+.form-group {
+margin-bottom: 20px;
+}
+
+label {
+display: block;
+margin-bottom: 8px;
+font-weight: 500;
+color: var(--dark);
+}
+
+input, select, textarea {
+width: 100%;
+padding: 12px 15px;
+border: 1px solid var(--light-gray);
+border-radius: 8px;
+font-family: 'Poppins', sans-serif;
+font-size: 1rem;
+transition: var(--transition);
+}
+
+input:focus, select:focus, textarea:focus {
+outline: none;
+border-color: var(--primary);
+box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+}
+
+.form-row {
+display: flex;
+gap: 15px;
+flex-wrap: wrap;
+}
+
+.form-row .form-group {
+flex: 1;
+min-width: 200px;
+}
+
+/* Button Styles */
+.btn {
+display: inline-block;
+padding: 12px 24px;
+background-color: var(--primary);
+color: white;
+border: none;
+border-radius: 8px;
+font-size: 1rem;
+font-weight: 500;
+cursor: pointer;
+transition: var(--transition);
+text-align: center;
+}
+
+.btn:hover {
+background-color: var(--primary-dark);
+transform: translateY(-2px);
+box-shadow: 0 5px 10px rgba(67, 97, 238, 0.3);
+}
+
+.btn:active {
+transform: translateY(0);
+}
+
+.btn-primary {
+background-color: var(--primary);
+}
+
+.btn-primary:hover {
+background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+background-color: var(--secondary);
+}
+
+.btn-secondary:hover {
+background-color: #3430a8;
+}
+
+.btn-accent {
+background-color: var(--accent);
+color: var(--dark);
+}
+
+.btn-accent:hover {
+background-color: #3abed6;
+}
+
+.btn-block {
+display: block;
+width: 100%;
+}
+
+/* Toggle Switch */
+.toggle-container {
+display: flex;
+align-items: center;
+gap: 15px;
+margin-bottom: 20px;
+}
+
+.toggle-switch {
+position: relative;
+display: inline-block;
+width: 60px;
+height: 30px;
+}
+
+.toggle-switch input {
+opacity: 0;
+width: 0;
+height: 0;
+}
+
+.slider {
+position: absolute;
+cursor: pointer;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background-color: var(--light-gray);
+transition: var(--transition);
+border-radius: 30px;
+}
+
+.slider:before {
+position: absolute;
+content: "";
+height: 22px;
+width: 22px;
+left: 4px;
+bottom: 4px;
+background-color: white;
+transition: var(--transition);
+border-radius: 50%;
+}
+
+input:checked + .slider {
+background-color: var(--primary);
+}
+
+input:checked + .slider:before {
+transform: translateX(30px);
+}
+
+/* Results Section */
+.results-container {
+margin-top: 30px;
+}
+
+.word-item {
+display: inline-block;
+background-color: var(--light);
+padding: 10px 15px;
+margin: 5px;
+border-radius: 20px;
+font-weight: 500;
+animation: fadeIn 0.5s ease;
+transition: var(--transition);
+}
+
+.word-item:hover {
+background-color: var(--primary);
+color: white;
+transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+from {
+opacity: 0;
+transform: translateY(10px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.definition {
+font-size: 0.9rem;
+color: var(--gray);
+margin-top: 5px;
+font-style: italic;
+}
+
+/* Special Modes */
+.special-modes {
+display: flex;
+gap: 15px;
+margin-bottom: 25px;
+flex-wrap: wrap;
+}
+
+.mode-card {
+flex: 1;
+min-width: 200px;
+padding: 20px;
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+color: white;
+border-radius: 12px;
+text-align: center;
+cursor: pointer;
+transition: var(--transition);
+}
+
+.mode-card:hover {
+transform: translateY(-5px);
+box-shadow: var(--shadow-lg);
+}
+
+.mode-card i {
+font-size: 2rem;
+margin-bottom: 10px;
+}
+
+.mode-card h3 {
+font-size: 1.2rem;
+margin-bottom: 10px;
+}
+
+/* Use Cases Section */
+.use-cases {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+gap: 20px;
+margin-top: 30px;
+}
+
+.use-case-card {
+background-color: white;
+border-radius: 10px;
+padding: 20px;
+box-shadow: var(--shadow);
+cursor: pointer;
+transition: var(--transition);
+border-left: 4px solid var(--primary);
+}
+
+.use-case-card:hover {
+transform: translateY(-3px);
+box-shadow: var(--shadow-lg);
+}
+
+.use-case-card h3 {
+color: var(--primary);
+margin-bottom: 10px;
+font-size: 1.1rem;
+}
+
+.use-case-card p {
+color: var(--gray);
+font-size: 0.9rem;
+}
+
+/* Footer */
+footer {
+background-color: var(--dark);
+color: white;
+padding: 30px 0;
+text-align: center;
+}
+
+.footer-content {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 15px;
+}
+
+.social-links {
+display: flex;
+gap: 15px;
+}
+
+.social-links a {
+color: white;
+font-size: 1.2rem;
+transition: var(--transition);
+}
+
+.social-links a:hover {
+color: var(--accent);
+transform: translateY(-3px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+.header-content {
+flex-direction: column;
+text-align: center;
+}
+
+.form-row {
+flex-direction: column;
+}
+
+.special-modes {
+flex-direction: column;
+}
+
+.use-cases {
+grid-template-columns: 1fr;
+}
+}
+
+/* Loading Animation */
+.loading {
+display: inline-block;
+width: 20px;
+height: 20px;
+border: 3px solid rgba(255, 255, 255, 0.3);
+border-radius: 50%;
+border-top-color: white;
+animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+to { transform: rotate(360deg); }
+}
+
+/* Notification */
+.notification {
+position: fixed;
+bottom: 20px;
+right: 20px;
+background-color: var(--primary);
+color: white;
+padding: 15px 20px;
+border-radius: 8px;
+box-shadow: var(--shadow-lg);
+display: flex;
+align-items: center;
+gap: 10px;
+transform: translateX(150%);
+transition: transform 0.3s ease;
+z-index: 1000;
+}
+
+.notification.show {
+transform: translateX(0);
+}
+
+.notification i {
+font-size: 1.2rem;
+}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<div class="header-content">
+<div class="logo">
+<i class="fas fa-spell-check"></i>
+<span>Random Word Generator</span>
+</div>
+<div class="form-group" style="margin-bottom: 0; width: auto;">
+<select id="language-selector">
+<option value="en">English</option>
+<option value="fr">French</option>
+<option value="pt">Portuguese</option>
+<option value="he">Hebrew</option>
+<option value="es">Spanish</option>
+<option value="hi">Hindi</option>
+<option value="ar">Arabic</option>
+<option value="de">German</option>
+<option value="ru">Russian</option>
+<option value="zh">Chinese</option>
+<option value="ja">Japanese</option>
+<option value="ko">Korean</option>
+<option value="la">Latin</option>
+<option value="it">Italian</option>
+</select>
+</div>
+</div>
+</div>
+</header>
+
+<div class="container">
+<!-- Ad Banner Top -->
+<div class="ad-banner-top" id="ad-banner-top">
+<!-- Responsive Rotating Ads with Width Detection -->
+<div id="top-ad-container" style="width: 100%; max-width: 728px; margin: 0 auto; text-align:center;"></div>
+</div>
+
+<!-- Special Modes -->
+<div class="special-modes">
+<div class="mode-card" id="pictionary-mode">
+<i class="fas fa-paint-brush"></i>
+<h3>Pictionary Generator</h3>
+<p>Fun, drawable nouns for your game</p>
+</div>
+<div class="mode-card" id="vocabulary-mode">
+<i class="fas fa-book-open"></i>
+<h3>Vocabulary Builder</h3>
+<p>Educational words with definitions</p>
+</div>
+</div>
+
+<!-- Main Generator Card -->
+<div class="card">
+<h2 class="card-title">
+<i class="fas fa-sliders-h"></i>
+Word Generator Settings
+</h2>
+
+<form id="word-generator-form">
+<div class="form-group">
+<label for="word-count">Number of Words (1-100)</label>
+<input type="number" id="word-count" min="1" max="100" value="1">
+</div>
+
+<div class="toggle-container">
+<span>Small Curated List</span>
+<label class="toggle-switch">
+<input type="checkbox" id="word-source-toggle">
+<span class="slider"></span>
+</label>
+<span>Extended Dictionary</span>
+</div>
+
+<div class="form-row">
+<div class="form-group">
+<label for="word-type">Word Type</label>
+<select id="word-type">
+<option value="all">All</option>
+<option value="noun">Noun</option>
+<option value="verb">Verb</option>
+<option value="adjective">Adjective</option>
+</select>
+</div>
+<div class="form-group">
+<label for="syllable-filter">Syllable Count</label>
+<select id="syllable-filter">
+<option value="any">Any</option>
+<option value="exact">Exact</option>
+<option value="less">Less Than</option>
+<option value="greater">Greater Than</option>
+</select>
+</div>
+<div class="form-group">
+<label for="syllable-count">Syllable Value</label>
+<input type="number" id="syllable-count" min="1" value="1">
+</div>
+</div>
+
+<div class="form-row">
+<div class="form-group">
+<label for="min-length">Minimum Length</label>
+<input type="number" id="min-length" min="1" value="1">
+</div>
+<div class="form-group">
+<label for="max-length">Maximum Length</label>
+<input type="number" id="max-length" min="1" value="15">
+</div>
+</div>
+
+<div class="form-row">
+<div class="form-group">
+<label for="starts-with">Starts With</label>
+<input type="text" id="starts-with" maxlength="5" placeholder="e.g., a">
+</div>
+<div class="form-group">
+<label for="ends-with">Ends With</label>
+<input type="text" id="ends-with" maxlength="5" placeholder="e.g., ing">
+</div>
+</div>
+
+<button type="submit" class="btn btn-primary btn-block">
+<span id="generate-text">Generate Words</span>
+<span id="generate-loading" class="loading" style="display: none;"></span>
+</button>
+</form>
+</div>
+
+<!-- Results Section -->
+<div class="card results-container" id="results-container" style="display: none;">
+<h2 class="card-title">
+<i class="fas fa-list"></i>
+Generated Words
+</h2>
+<div id="results"></div>
+</div>
+
+<!-- Use Cases Section -->
+<div class="card">
+<h2 class="card-title">
+<i class="fas fa-lightbulb"></i>
+How to Use This Generator
+</h2>
+<div class="use-cases">
+<div class="use-case-card" data-filter="pictionary">
+<h3>Games</h3>
+<p>Perfect for party games like Pictionary and Charades. Generate random words for players to draw or act out.</p>
+</div>
+<div class="use-case-card" data-filter="madlibs">
+<h3>Creative Writing</h3>
+<p>Get prompts and inspiration for your stories, poems, or other creative writing projects.</p>
+</div>
+<div class="use-case-card" data-filter="vocabulary">
+<h3>Education</h3>
+<p>Great for spelling and vocabulary practice. Generate words for students to learn and define.</p>
+</div>
+<div class="use-case-card" data-filter="business">
+<h3>Business</h3>
+<p>Use for brainstorming and naming projects, products, or businesses. Get creative with word combinations.</p>
+</div>
+</div>
+</div>
+
+<!-- Ad Banner Bottom -->
+<div class="ad-banner-bottom" id="ad-banner-bottom">
+<!-- Responsive Rotating Ads with Width Detection -->
+<div id="bottom-ad-container" style="width: 100%; max-width: 728px; margin: 0 auto; text-align:center;"></div>
+</div>
+</div>
+
+<footer>
+<div class="container">
+<div class="footer-content">
+<p>&copy; 2023 Random Word Generator. All rights reserved.</p>
+<div class="social-links">
+<a href="#"><i class="fab fa-facebook"></i></a>
+<a href="#"><i class="fab fa-twitter"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-linkedin"></i></a>
+</div>
+</div>
+</div>
+</footer>
+
+<!-- Notification -->
+<div class="notification" id="notification">
+<i class="fas fa-check-circle"></i>
+<span id="notification-text">Words generated successfully!</span>
+</div>
+
+<script>
+// Word dictionaries for different languages
+const wordDictionaries = {
+en: {
+small: {
+nouns: [
+{ word: "apple", syllables: 2, length: 5 },
+{ word: "book", syllables: 1, length: 4 },
+{ word: "chair", syllables: 1, length: 5 },
+{ word: "dog", syllables: 1, length: 3 },
+{ word: "elephant", syllables: 3, length: 8 },
+{ word: "flower", syllables: 2, length: 6 },
+{ word: "garden", syllables: 2, length: 6 },
+{ word: "house", syllables: 1, length: 5 },
+{ word: "ice", syllables: 1, length: 3 },
+{ word: "jacket", syllables: 2, length: 6 },
+{ word: "key", syllables: 1, length: 3 },
+{ word: "lamp", syllables: 1, length: 4 },
+{ word: "mountain", syllables: 2, length: 8 },
+{ word: "notebook", syllables: 2, length: 8 },
+{ word: "ocean", syllables: 2, length: 5 },
+{ word: "pencil", syllables: 2, length: 6 },
+{ word: "queen", syllables: 1, length: 5 },
+{ word: "river", syllables: 2, length: 5 },
+{ word: "sun", syllables: 1, length: 3 },
+{ word: "table", syllables: 2, length: 5 },
+{ word: "umbrella", syllables: 3, length: 8 },
+{ word: "violin", syllables: 3, length: 6 },
+{ word: "window", syllables: 2, length: 6 },
+{ word: "xylophone", syllables: 3, length: 9 },
+{ word: "yellow", syllables: 2, length: 6 },
+{ word: "zebra", syllables: 2, length: 5 }
+],
+verbs: [
+{ word: "run", syllables: 1, length: 3 },
+{ word: "jump", syllables: 1, length: 4 },
+{ word: "sing", syllables: 1, length: 4 },
+{ word: "dance", syllables: 1, length: 5 },
+{ word: "write", syllables: 1, length: 5 },
+{ word: "read", syllables: 1, length: 4 },
+{ word: "eat", syllables: 1, length: 3 },
+{ word: "sleep", syllables: 1, length: 5 },
+{ word: "walk", syllables: 1, length: 4 },
+{ word: "talk", syllables: 1, length: 4 },
+{ word: "listen", syllables: 2, length: 6 },
+{ word: "watch", syllables: 1, length: 5 },
+{ word: "play", syllables: 1, length: 4 },
+{ word: "work", syllables: 1, length: 4 },
+{ word: "drive", syllables: 1, length: 5 },
+{ word: "swim", syllables: 1, length: 4 },
+{ word: "fly", syllables: 1, length: 3 },
+{ word: "climb", syllables: 1, length: 5 },
+{ word: "cook", syllables: 1, length: 4 },
+{ word: "clean", syllables: 1, length: 5 }
+],
+adjectives: [
+{ word: "happy", syllables: 2, length: 5 },
+{ word: "sad", syllables: 1, length: 3 },
+{ word: "big", syllables: 1, length: 3 },
+{ word: "small", syllables: 1, length: 5 },
+{ word: "beautiful", syllables: 3, length: 9 },
+{ word: "ugly", syllables: 2, length: 4 },
+{ word: "smart", syllables: 1, length: 5 },
+{ word: "stupid", syllables: 2, length: 6 },
+{ word: "fast", syllables: 1, length: 4 },
+{ word: "slow", syllables: 1, length: 4 },
+{ word: "hot", syllables: 1, length: 3 },
+{ word: "cold", syllables: 1, length: 4 },
+{ word: "new", syllables: 1, length: 3 },
+{ word: "old", syllables: 1, length: 3 },
+{ word: "young", syllables: 1, length: 5 },
+{ word: "rich", syllables: 1, length: 4 },
+{ word: "poor", syllables: 1, length: 4 },
+{ word: "tall", syllables: 1, length: 4 },
+{ word: "short", syllables: 1, length: 5 },
+{ word: "wide", syllables: 1, length: 4 }
+]
+},
+large: {
+nouns: [
+{ word: "abacus", syllables: 3, length: 6 },
+{ word: "bicycle", syllables: 3, length: 7 },
+{ word: "cabinet", syllables: 3, length: 7 },
+{ word: "diamond", syllables: 2, length: 7 },
+{ word: "earthquake", syllables: 3, length: 10 },
+{ word: "fireplace", syllables: 2, length: 9 },
+{ word: "giraffe", syllables: 2, length: 7 },
+{ word: "helicopter", syllables: 4, length: 10 },
+{ word: "iguana", syllables: 3, length: 6 },
+{ word: "jungle", syllables: 2, length: 6 },
+{ word: "kangaroo", syllables: 3, length: 8 },
+{ word: "lemonade", syllables: 3, length: 8 },
+{ word: "microscope", syllables: 3, length: 10 },
+{ word: "necklace", syllables: 2, length: 8 },
+{ word: "octopus", syllables: 3, length: 7 },
+{ word: "palm", syllables: 1, length: 4 },
+{ word: "quarantine", syllables: 3, length: 9 },
+{ word: "rainbow", syllables: 2, length: 7 },
+{ word: "sandwich", syllables: 2, length: 8 },
+{ word: "telescope", syllables: 3, length: 9 },
+{ word: "umbrella", syllables: 3, length: 8 },
+{ word: "volcano", syllables: 3, length: 7 },
+{ word: "waterfall", syllables: 2, length: 9 },
+{ word: "xylophone", syllables: 3, length: 9 },
+{ word: "yacht", syllables: 1, length: 5 },
+{ word: "zeppelin", syllables: 2, length: 8 }
+],
+verbs: [
+{ word: "accelerate", syllables: 4, length: 10 },
+{ word: "bake", syllables: 1, length: 4 },
+{ word: "calculate", syllables: 3, length: 9 },
+{ word: "decorate", syllables: 3, length: 8 },
+{ word: "educate", syllables: 3, length: 7 },
+{ word: "fascinate", syllables: 3, length: 9 },
+{ word: "generate", syllables: 3, length: 8 },
+{ word: "hesitate", syllables: 3, length: 8 },
+{ word: "illuminate", syllables: 4, length: 9 },
+{ word: "justify", syllables: 3, length: 7 },
+{ word: "kneel", syllables: 1, length: 5 },
+{ word: "launch", syllables: 1, length: 6 },
+{ word: "maneuver", syllables: 3, length: 8 },
+{ word: "navigate", syllables: 3, length: 8 },
+{ word: "observe", syllables: 2, length: 7 },
+{ word: "participate", syllables: 4, length: 11 },
+{ word: "quarrel", syllables: 2, length: 7 },
+{ word: "recreate", syllables: 3, length: 8 },
+{ word: "sacrifice", syllables: 3, length: 9 },
+{ word: "transform", syllables: 2, length: 9 },
+{ word: "understand", syllables: 3, length: 10 },
+{ word: "validate", syllables: 3, length: 8 },
+{ word: "wander", syllables: 2, length: 6 },
+{ word: "xerox", syllables: 2, length: 5 },
+{ word: "yell", syllables: 1, length: 4 },
+{ word: "zoom", syllables: 1, length: 4 }
+],
+adjectives: [
+{ word: "adorable", syllables: 3, length: 7 },
+{ word: "brave", syllables: 1, length: 5 },
+{ word: "charming", syllables: 2, length: 8 },
+{ word: "dazzling", syllables: 2, length: 8 },
+{ word: "elegant", syllables: 3, length: 7 },
+{ word: "fantastic", syllables: 3, length: 9 },
+{ word: "generous", syllables: 3, length: 8 },
+{ word: "hilarious", syllables: 4, length: 9 },
+{ word: "intelligent", syllables: 4, length: 11 },
+{ word: "joyful", syllables: 2, length: 6 },
+{ word: "kind", syllables: 1, length: 4 },
+{ word: "luminous", syllables: 3, length: 8 },
+{ word: "magnificent", syllables: 4, length: 11 },
+{ word: "nice", syllables: 1, length: 4 },
+{ word: "outstanding", syllables: 3, length: 11 },
+{ word: "pleasant", syllables: 2, length: 8 },
+{ word: "qualified", syllables: 3, length: 9 },
+{ word: "remarkable", syllables: 3, length: 10 },
+{ word: "spectacular", syllables: 4, length: 11 },
+{ word: "terrific", syllables: 3, length: 8 },
+{ word: "unique", syllables: 2, length: 6 },
+{ word: "vibrant", syllables: 2, length: 7 },
+{ word: "wonderful", syllables: 3, length: 9 },
+{ word: "xenial", syllables: 3, length: 6 },
+{ word: "youthful", syllables: 2, length: 7 },
+{ word: "zesty", syllables: 2, length: 5 }
+]
+}
+},
+fr: {
+small: {
+nouns: [
+{ word: "maison", syllables: 2, length: 6 },
+{ word: "chat", syllables: 1, length: 4 },
+{ word: "arbre", syllables: 2, length: 5 },
+{ word: "livre", syllables: 1, length: 5 },
+{ word: "eau", syllables: 1, length: 3 },
+{ word: "soleil", syllables: 2, length: 6 },
+{ word: "fleur", syllables: 1, length: 5 },
+{ word: "voiture", syllables: 2, length: 7 },
+{ word: "pomme", syllables: 2, length: 5 },
+{ word: "école", syllables: 2, length: 5 }
+],
+verbs: [
+{ word: "manger", syllables: 2, length: 6 },
+{ word: "courir", syllables: 2, length: 6 },
+{ word: "dormir", syllables: 2, length: 6 },
+{ word: "parler", syllables: 2, length: 6 },
+{ word: "lire", syllables: 1, length: 4 },
+{ word: "écrire", syllables: 2, length: 6 },
+{ word: "chanter", syllables: 2, length: 7 },
+{ word: "jouer", syllables: 2, length: 5 },
+{ word: "voir", syllables: 1, length: 4 },
+{ word: "faire", syllables: 1, length: 5 }
+],
+adjectives: [
+{ word: "grand", syllables: 1, length: 5 },
+{ word: "petit", syllables: 2, length: 5 },
+{ word: "beau", syllables: 1, length: 3 },
+{ word: "joli", syllables: 2, length: 4 },
+{ word: "heureux", syllables: 2, length: 7 },
+{ word: "triste", syllables: 1, length: 6 },
+{ word: "rapide", syllables: 2, length: 6 },
+{ word: "lent", syllables: 1, length: 4 },
+{ word: "nouveau", syllables: 2, length: 7 },
+{ word: "vieux", syllables: 1, length: 5 }
+]
+},
+large: {
+nouns: [
+{ word: "ordinateur", syllables: 4, length: 10 },
+{ word: "téléphone", syllables: 3, length: 9 },
+{ word: "restaurant", syllables: 3, length: 11 },
+{ word: "montagne", syllables: 2, length: 8 },
+{ word: "camion", syllables: 2, length: 6 },
+{ word: "bicyclette", syllables: 4, length: 11 },
+{ word: "avion", syllables: 2, length: 5 },
+{ word: "château", syllables: 2, length: 7 },
+{ word: "jardin", syllables: 2, length: 6 },
+{ word: "plage", syllables: 1, length: 5 }
+],
+verbs: [
+{ word: "expliquer", syllables: 3, length: 9 },
+{ word: "comprendre", syllables: 2, length: 10 },
+{ word: "enseigner", syllables: 3, length: 9 },
+{ word: "découvrir", syllables: 3, length: 9 },
+{ word: "voyager", syllables: 3, length: 8 },
+{ word: "réfléchir", syllables: 3, length: 10 },
+{ word: "étudier", syllables: 3, length: 7 },
+{ word: "travailler", syllables: 3, length: 10 },
+{ word: "aimer", syllables: 2, length: 5 },
+{ word: "défendre", syllables: 2, length: 8 }
+],
+adjectives: [
+{ word: "magnifique", syllables: 3, length: 10 },
+{ word: "formidable", syllables: 3, length: 10 },
+{ word: "extraordinaire", syllables: 5, length: 13 },
+{ word: "intéressant", syllables: 3, length: 11 },
+{ word: "important", syllables: 3, length: 9 },
+{ word: "difficile", syllables: 3, length: 9 },
+{ word: "facile", syllables: 2, length: 6 },
+{ word: "agréable", syllables: 3, length: 8 },
+{ word: "désagréable", syllables: 4, length: 11 },
+{ word: "merveilleux", syllables: 3, length: 10 }
+]
+}
+},
+es: {
+small: {
+nouns: [
+{ word: "casa", syllables: 2, length: 4 },
+{ word: "perro", syllables: 2, length: 5 },
+{ word: "árbol", syllables: 2, length: 5 },
+{ word: "libro", syllables: 2, length: 5 },
+{ word: "agua", syllables: 2, length: 4 },
+{ word: "sol", syllables: 1, length: 3 },
+{ word: "flor", syllables: 1, length: 4 },
+{ word: "coche", syllables: 2, length: 5 },
+{ word: "manzana", syllables: 3, length: 7 },
+{ word: "escuela", syllables: 3, length: 7 }
+],
+verbs: [
+{ word: "comer", syllables: 2, length: 5 },
+{ word: "correr", syllables: 2, length: 6 },
+{ word: "dormir", syllables: 2, length: 6 },
+{ word: "hablar", syllables: 2, length: 6 },
+{ word: "leer", syllables: 1, length: 4 },
+{ word: "escribir", syllables: 3, length: 8 },
+{ word: "cantar", syllables: 2, length: 6 },
+{ word: "jugar", syllables: 2, length: 5 },
+{ word: "ver", syllables: 1, length: 3 },
+{ word: "hacer", syllables: 2, length: 5 }
+],
+adjectives: [
+{ word: "grande", syllables: 2, length: 6 },
+{ word: "pequeño", syllables: 3, length: 7 },
+{ word: "bello", syllables: 2, length: 5 },
+{ word: "bonito", syllables: 3, length: 6 },
+{ word: "feliz", syllables: 2, length: 5 },
+{ word: "triste", syllables: 2, length: 6 },
+{ word: "rápido", syllables: 2, length: 6 },
+{ word: "lento", syllables: 2, length: 5 },
+{ word: "nuevo", syllables: 2, length: 5 },
+{ word: "viejo", syllables: 2, length: 5 }
+]
+},
+large: {
+nouns: [
+{ word: "computadora", syllables: 5, length: 11 },
+{ word: "teléfono", syllables: 3, length: 8 },
+{ word: "restaurante", syllables: 4, length: 11 },
+{ word: "montaña", syllables: 3, length: 8 },
+{ word: "camión", syllables: 2, length: 6 },
+{ word: "bicicleta", syllables: 4, length: 9 },
+{ word: "avión", syllables: 2, length: 5 },
+{ word: "castillo", syllables: 3, length: 8 },
+{ word: "jardín", syllables: 2, length: 6 },
+{ word: "playa", syllables: 2, length: 5 }
+],
+verbs: [
+{ word: "explicar", syllables: 3, length: 8 },
+{ word: "comprender", syllables: 3, length: 10 },
+{ word: "enseñar", syllables: 3, length: 7 },
+{ word: "descubrir", syllables: 3, length: 9 },
+{ word: "viajar", syllables: 3, length: 6 },
+{ word: "reflexionar", syllables: 4, length: 11 },
+{ word: "estudiar", syllables: 3, length: 8 },
+{ word: "trabajar", syllables: 3, length: 9 },
+{ word: "amar", syllables: 2, length: 4 },
+{ word: "defender", syllables: 3, length: 8 }
+],
+adjectives: [
+{ word: "magnífico", syllables: 4, length: 9 },
+{ word: "formidable", syllables: 4, length: 10 },
+{ word: "extraordinario", syllables: 6, length: 13 },
+{ word: "interesante", syllables: 4, length: 11 },
+{ word: "importante", syllables: 4, length: 10 },
+{ word: "difícil", syllables: 3, length: 7 },
+{ word: "fácil", syllables: 2, length: 5 },
+{ word: "agradable", syllables: 4, length: 9 },
+{ word: "desagradable", syllables: 5, length: 12 },
+{ word: "maravilloso", syllables: 5, length: 11 }
+]
+}
+},
+// Add more languages as needed
+de: {
+small: {
+nouns: [
+{ word: "Haus", syllables: 1, length: 4 },
+{ word: "Katze", syllables: 2, length: 5 },
+{ word: "Baum", syllables: 1, length: 4 },
+{ word: "Buch", syllables: 1, length: 4 },
+{ word: "Wasser", syllables: 2, length: 6 },
+{ word: "Sonne", syllables: 2, length: 4 },
+{ word: "Blume", syllables: 2, length: 5 },
+{ word: "Auto", syllables: 2, length: 4 },
+{ word: "Apfel", syllables: 2, length: 5 },
+{ word: "Schule", syllables: 2, length: 6 }
+],
+verbs: [
+{ word: "essen", syllables: 2, length: 5 },
+{ word: "laufen", syllables: 2, length: 6 },
+{ word: "schlafen", syllables: 2, length: 7 },
+{ word: "sprechen", syllables: 2, length: 7 },
+{ word: "lesen", syllables: 2, length: 5 },
+{ word: "schreiben", syllables: 2, length: 8 },
+{ word: "singen", syllables: 2, length: 6 },
+{ word: "spielen", syllables: 2, length: 7 },
+{ word: "sehen", syllables: 2, length: 5 },
+{ word: "machen", syllables: 2, length: 6 }
+],
+adjectives: [
+{ word: "groß", syllables: 1, length: 4 },
+{ word: "klein", syllables: 1, length: 5 },
+{ word: "schön", syllables: 1, length: 5 },
+{ word: "hübsch", syllables: 1, length: 6 },
+{ word: "glücklich", syllables: 2, length: 9 },
+{ word: "traurig", syllables: 2, length: 7 },
+{ word: "schnell", syllables: 1, length: 7 },
+{ word: "langsam", syllables: 2, length: 7 },
+{ word: "neu", syllables: 1, length: 3 },
+{ word: "alt", syllables: 1, length: 3 }
+]
+},
+large: {
+nouns: [
+{ word: "Computer", syllables: 3, length: 8 },
+{ word: "Telefon", syllables: 2, length: 7 },
+{ word: "Restaurant", syllables: 3, length: 10 },
+{ word: "Berg", syllables: 1, length: 4 },
+{ word: "Laster", syllables: 2, length: 6 },
+{ word: "Fahrrad", syllables: 2, length: 7 },
+{ word: "Flugzeug", syllables: 2, length: 8 },
+{ word: "Schloss", syllables: 1, length: 7 },
+{ word: "Garten", syllables: 2, length: 6 },
+{ word: "Strand", syllables: 1, length: 6 }
+],
+verbs: [
+{ word: "erklären", syllables: 3, length: 8 },
+{ word: "verstehen", syllables: 3, length: 9 },
+{ word: "lehren", syllables: 2, length: 6 },
+{ word: "entdecken", syllables: 3, length: 9 },
+{ word: "reisen", syllables: 2, length: 6 },
+{ word: "nachdenken", syllables: 3, length: 10 },
+{ word: "lernen", syllables: 2, length: 6 },
+{ word: "arbeiten", syllables: 3, length: 8 },
+{ word: "lieben", syllables: 2, length: 6 },
+{ word: "verteidigen", syllables: 4, length: 11 }
+],
+adjectives: [
+{ word: "wunderbar", syllables: 3, length: 10 },
+{ word: "herrlich", syllables: 2, length: 8 },
+{ word: "außergewöhnlich", syllables: 5, length: 15 },
+{ word: "interessant", syllables: 3, length: 11 },
+{ word: "wichtig", syllables: 2, length: 8 },
+{ word: "schwierig", syllables: 3, length: 10 },
+{ word: "einfach", syllables: 2, length: 7 },
+{ word: "angenehm", syllables: 3, length: 8 },
+{ word: "unangenehm", syllables: 4, length: 11 },
+{ word: "fantastisch", syllables: 3, length: 11 }
+]
+}
+},
+// Additional languages would be added here
+it: {
+small: {
+nouns: [
+{ word: "casa", syllables: 2, length: 4 },
+{ word: "gatto", syllables: 2, length: 5 },
+{ word: "albero", syllables: 3, length: 6 },
+{ word: "libro", syllables: 2, length: 5 },
+{ word: "acqua", syllables: 2, length: 5 },
+{ word: "sole", syllables: 2, length: 4 },
+{ word: "fiore", syllables: 2, length: 5 },
+{ word: "macchina", syllables: 3, length: 7 },
+{ word: "mela", syllables: 2, length: 4 },
+{ word: "scuola", syllables: 2, length: 6 }
+],
+verbs: [
+{ word: "mangiare", syllables: 3, length: 8 },
+{ word: "correre", syllables: 3, length: 7 },
+{ word: "dormire", syllables: 3, length: 7 },
+{ word: "parlare", syllables: 3, length: 7 },
+{ word: "leggere", syllables: 3, length: 6 },
+{ word: "scrivere", syllables: 3, length: 8 },
+{ word: "cantare", syllables: 3, length: 7 },
+{ word: "giocare", syllables: 3, length: 7 },
+{ word: "vedere", syllables: 3, length: 6 },
+{ word: "fare", syllables: 2, length: 4 }
+],
+adjectives: [
+{ word: "grande", syllables: 2, length: 6 },
+{ word: "piccolo", syllables: 3, length: 7 },
+{ word: "bello", syllables: 2, length: 5 },
+{ word: "carino", syllables: 3, length: 6 },
+{ word: "felice", syllables: 3, length: 6 },
+{ word: "triste", syllables: 2, length: 6 },
+{ word: "veloce", syllables: 3, length: 6 },
+{ word: "lento", syllables: 2, length: 5 },
+{ word: "nuovo", syllables: 2, length: 5 },
+{ word: "vecchio", syllables: 2, length: 7 }
+]
+},
+large: {
+nouns: [
+{ word: "computer", syllables: 3, length: 8 },
+{ word: "telefono", syllables: 3, length: 8 },
+{ word: "ristorante", syllables: 4, length: 10 },
+{ word: "montagna", syllables: 3, length: 8 },
+{ word: "camion", syllables: 2, length: 6 },
+{ word: "bicicletta", syllables: 4, length: 10 },
+{ word: "aereo", syllables: 3, length: 6 },
+{ word: "castello", syllables: 3, length: 8 },
+{ word: "giardino", syllables: 3, length: 8 },
+{ word: "spiaggia", syllables: 3, length: 8 }
+],
+verbs: [
+{ word: "spiegare", syllables: 3, length: 8 },
+{ word: "capire", syllables: 3, length: 6 },
+{ word: "insegnare", syllables: 3, length: 9 },
+{ word: "scoprire", syllables: 3, length: 8 },
+{ word: "viaggiare", syllables: 4, length: 9 },
+{ word: "riflettere", syllables: 3, length: 9 },
+{ word: "studiare", syllables: 3, length: 8 },
+{ word: "lavorare", syllables: 4, length: 8 },
+{ word: "amare", syllables: 3, length: 5 },
+{ word: "difendere", syllables: 3, length: 8 }
+],
+adjectives: [
+{ word: "magnifico", syllables: 4, length: 9 },
+{ word: "formidabile", syllables: 4, length: 10 },
+{ word: "straordinario", syllables: 5, length: 13 },
+{ word: "interessante", syllables: 4, length: 11 },
+{ word: "importante", syllables: 4, length: 10 },
+{ word: "difficile", syllables: 3, length: 9 },
+{ word: "facile", syllables: 3, length: 6 },
+{ word: "gradevole", syllables: 3, length: 8 },
+{ word: "sgradevole", syllables: 3, length: 10 },
+{ word: "meraviglioso", syllables: 5, length: 12 }
+]
+}
+}
+};
+
+// Pictionary words (drawable nouns)
+const pictionaryWords = [
+"cat", "dog", "house", "tree", "sun", "moon", "star", "car", "bicycle", "airplane",
+"boat", "train", "flower", "rainbow", "butterfly", "bird", "fish", "elephant", "giraffe",
+"lion", "monkey", "penguin", "turtle", "rabbit", "horse", "cow", "pig", "chicken", "duck",
+"apple", "banana", "orange", "strawberry", "watermelon", "pizza", "hamburger", "ice cream",
+"cake", "cookie", "bread", "cheese", "egg", "milk", "coffee", "tea", "bottle", "cup",
+"plate", "fork", "knife", "spoon", "table", "chair", "bed", "lamp", "clock", "book",
+"pencil", "pen", "paper", "scissors", "glasses", "hat", "shoes", "shirt", "pants", "dress",
+"umbrella", "key", "lock", "door", "window", "bridge", "mountain", "river", "ocean", "beach",
+"snow", "rain", "cloud", "wind", "fire", "ball", "doll", "teddy bear", "kite", "balloon",
+"drum", "guitar", "piano", "trumpet", "microphone", "camera", "television", "computer", "phone",
+"bicycle", "skateboard", "roller skates", "surfboard", "tent", "campfire", "flashlight", "backpack",
+"basketball", "football", "baseball", "tennis racket", "golf club", "bowling ball", "frisbee",
+"jump rope", "hula hoop", "yo-yo", "puzzle", "chess", "dominoes", "playing cards", "dice",
+"robot", "alien", "dinosaur", "dragon", "unicorn", "mermaid", "fairy", "wizard", "witch",
+"ghost", "vampire", "zombie", "mummy", "pirate", "superhero", "princess", "knight", "cowboy",
+"astronaut", "doctor", "nurse", "police officer", "firefighter", "chef", "artist", "musician",
+"actor", "dancer", "singer", "clown", "magician", "circus tent", "roller coaster", "merry-go-round",
+"ferris wheel", "slide", "swing", "seesaw", "sandbox", "pool", "trampoline", "jungle gym",
+"castle", "pyramid", "statue", "fountain", "lighthouse", "windmill", "barn", "silo", "tractor",
+"garden", "hose", "shovel", "rake", "wheelbarrow", "lawnmower", "bicycle", "scooter", "skateboard",
+"helicopter", "airplane", "rocket", "spaceship", "satellite", "telescope", "microscope", "stethoscope",
+"thermometer", "bandage", "crutch", "wheelchair", "ambulance", "fire truck", "police car", "taxi",
+"bus", "subway", "train", "tram", "ferry", "sailboat", "motorboat", "yacht", "cruise ship",
+"submarine", "hot air balloon", "parachute", "hang glider", "jet pack", "unicycle", " Segway",
+"snowmobile", "dog sled", "horse carriage", "covered wagon", "stagecoach", "chariot", "sleigh",
+"rickshaw", "tandem bicycle", "unicycle", "pogo stick", "stilts", "skis", "snowboard", "ice skates",
+"rollerblades", "skateboard", "surfboard", "wakeboard", "kiteboard", "windsurfing board", "paddleboard",
+"canoe", "kayak", "rowing boat", "fishing boat", "dinghy", "inflatable raft", "life raft", "life jacket",
+"swim ring", "water wings", "goggles", "snorkel", "flippers", "fishing rod", "fishing net", "harpoon",
+"spear", "bow and arrow", "crossbow", "slingshot", "boomerang", "blowgun", "dart", "javelin",
+"discus", "hammer", "shot put", "pole vault", "high jump", "long jump", "triple jump", "hurdles",
+"starting blocks", "baton", "relay race", "marathon", "triathlon", "decathlon", "heptathlon",
+"pentathlon", "biathlon", "modern pentathlon", "fencing", "boxing", "wrestling", "judo", "karate",
+"taekwondo", "kung fu", "aikido", "jujitsu", "capoeira", "krav maga", "muay thai", "sumo",
+"archery", "shooting", "equestrian", "rowing", "canoeing", "kayaking", "sailing", "surfing",
+"water skiing", "wakeboarding", "windsurfing", "kitesurfing", "parasailing", "paragliding", "hang gliding",
+"skydiving", "bungee jumping", "base jumping", "climbing", "mountaineering", "caving", "spelunking",
+"scuba diving", "snorkeling", "free diving", "spearfishing", "underwater hockey", "underwater rugby",
+"finswimming", "modern pentathlon", "triathlon", "duathlon", "aquathlon", "crossfit", "parkour",
+"freerunning", "slacklining", "zorbing", "bubble soccer", "quidditch", "broomball", "curling",
+"ice hockey", "field hockey", "roller hockey", "inline hockey", "street hockey", "ball hockey",
+"floorball", "bandy", "rink bandy", "shinny", "pond hockey", "sledge hockey", "ice stock sport",
+"ringette", "octopush", "underwater ice hockey", "underwater rugby", "underwater football",
+"beach soccer", "beach volleyball", "beach handball", "beach tennis", "beach rugby", "beach flags",
+"beach wrestling", "beach athletics", "beach ultimate", "beach lacrosse", "beach cricket",
+"beach baseball", "beach softball", "beach kickball", "beach dodgeball", "beach tug of war",
+"beach badminton", "beach table tennis", "beach tennis", "beach paddleball", "beach racquetball",
+"beach squash", "beach golf", "beach frisbee", "beach disc golf", "beach horseshoes", "beach bocce",
+"beach pétanque", "beach boules", "beach bowls", "beach curling", "beach shuffleboard",
+"beach quoits", "beach darts", "beach beer pong", "beach cornhole", "beach kan jam", "beach ladder toss",
+"beach spikeball", "beach roundnet", "beach footbag", "beach hacky sack", "beach footvolley",
+"beach futevôlei", "beach tennis", "beach paddleball", "beach racquetball", "beach squash",
+"beach badminton", "beach table tennis", "beach golf", "beach frisbee", "beach disc golf",
+"beach horseshoes", "beach bocce", "beach pétanque", "beach boules", "beach bowls", "beach curling",
+"beach shuffleboard", "beach quoits", "beach darts", "beach beer pong", "beach cornhole",
+"beach kan jam", "beach ladder toss", "beach spikeball", "beach roundnet", "beach footbag",
+"beach hacky sack", "beach footvolley", "beach futevôlei"
+];
+
+// Vocabulary words with definitions
+const vocabularyWords = [
+{ word: "ubiquitous", definition: "Present, appearing, or found everywhere." },
+{ word: "ephemeral", definition: "Lasting for a very short time." },
+{ word: "eloquent", definition: "Fluent or persuasive in speaking or writing." },
+{ word: "resilient", definition: "Able to withstand or recover quickly from difficult conditions." },
+{ word: "pragmatic", definition: "Dealing with things sensibly and realistically." },
+{ word: "ambivalent", definition: "Having mixed feelings or contradictory ideas about something or someone." },
+{ word: "meticulous", definition: "Showing great attention to detail; very careful and precise." },
+{ word: "equivocal", definition: "Open to more than one interpretation; ambiguous." },
+{ word: "fastidious", definition: "Very attentive to detail; hard to please." },
+{ word: "gregarious", definition: "Fond of company; sociable." },
+{ word: "laconic", definition: "Using few words; expressing much in few words." },
+{ word: "ostentatious", definition: "Designed to impress or attract notice." },
+{ word: "pernicious", definition: "Having a harmful effect, especially in a gradual or subtle way." },
+{ word: "quintessential", definition: "Representing the most perfect or typical example of a quality or class." },
+{ word: "sagacious", definition: "Having or showing keen mental discernment and good judgment." },
+{ word: "taciturn", definition: "Reserved or uncommunicative in speech; saying little." },
+{ word: "ubiquitous", definition: "Present, appearing, or found everywhere." },
+{ word: "verbose", definition: "Using or expressed in more words than are needed." },
+{ word: "wary", definition: "Feeling or showing caution about possible dangers or problems." },
+{ word: "xenial", definition: "Relating to hospitality between host and guest." },
+{ word: "yield", definition: "To produce or provide (a natural, agricultural, or industrial product)." },
+{ word: "zealous", definition: "Showing great energy or enthusiasm in pursuit of a cause or objective." },
+{ word: "aberration", definition: "A departure from what is normal, usual, or expected." },
+{ word: "benevolent", definition: "Well-meaning and kindly." },
+{ word: "cognizant", definition: "Having knowledge or awareness." },
+{ word: "diligent", definition: "Showing care and conscientiousness in one's work or duties." },
+{ word: "erudite", definition: "Having or showing great knowledge or learning." },
+{ word: "fortuitous", definition: "Happening or produced by chance; accidental." },
+{ word: "gregarious", definition: "Fond of company; sociable." },
+{ word: "harangue", definition: "A lengthy and aggressive speech." },
+{ word: "indolent", definition: "Wanting to avoid activity or exertion; lazy." },
+{ word: "juxtapose", definition: "To place two things side by side for comparison or contrast." },
+{ word: "kindle", definition: "To arouse or inspire (an emotion or feeling)." },
+{ word: "lucid", definition: "Expressed clearly; easy to understand." },
+{ word: "magnanimous", definition: "Generous or forgiving, especially toward a rival or less powerful person." },
+{ word: "nefarious", definition: "Wicked or criminal." },
+{ word: "obtuse", definition: "Annoyingly insensitive or slow to understand." },
+{ word: "perfunctory", definition: "Done hastily and without care or interest." },
+{ word: "quixotic", definition: "Extremely idealistic, unrealistic, and impractical." },
+{ word: "recalcitrant", definition: "Having an obstinately uncooperative attitude toward authority or discipline." },
+{ word: "surreptitious", definition: "Kept secret, especially because it would not be approved of." },
+{ word: "tenacious", definition: "Tending to keep a firm hold of something; clinging or adhering closely." },
+{ word: "unprecedented", definition: "Never done or known before." },
+{ word: "vicarious", definition: "Experienced in the imagination through the feelings or actions of another." },
+{ word: "wary", definition: "Feeling or showing caution about possible dangers or problems." },
+{ word: "xenophobia", definition: "Dislike of or prejudice against people from other countries." },
+{ word: "yearning", definition: "A feeling of intense longing for something." },
+{ word: "zealot", definition: "A person who is fanatical and uncompromising in pursuit of their religious, political, or other ideals." },
+{ word: "abate", definition: "To become less intense or widespread." },
+{ word: "belligerent", definition: "Hostile and aggressive." },
+{ word: "capitulate", definition: "To cease to resist; to surrender." },
+{ word: "debacle", definition: "A sudden and ignominious failure; a fiasco." },
+{ word: "eccentric", definition: "Unconventional and slightly strange." },
+{ word: "facilitate", definition: "To make an action or process easy." },
+{ word: "gregarious", definition: "Fond of company; sociable." },
+{ word: "heinous", definition: "Utimately odious or wicked." },
+{ word: "impetuous", definition: "Acting or done quickly and without thought or care." },
+{ word: "jargon", definition: "Special words or expressions used by a profession or group that are difficult for others to understand." },
+{ word: "kinetic", definition: "Relating to motion." },
+{ word: "lethargic", definition: "Affected by lethargy; sluggish and apathetic." },
+{ word: "magnanimous", definition: "Generous or forgiving, especially toward a rival or less powerful person." },
+{ word: "neophyte", definition: "A person who is new to a subject or skill." },
+{ word: "oblivious", definition: "Not aware of or not concerned about what is happening around one." },
+{ word: "palliative", definition: "A medicine or medical treatment that relieves pain without dealing with the cause of the condition." },
+{ word: "quixotic", definition: "Extremely idealistic, unrealistic, and impractical." },
+{ word: "recondite", definition: "Little known; obscure." },
+{ word: "sycophant", definition: "A person who acts in a servile or flattering way toward someone important." },
+{ word: "tenuous", definition: "Very weak or slight." },
+{ word: "ubiquitous", definition: "Present, appearing, or found everywhere." },
+{ word: "vicissitude", definition: "A change of circumstances or fortune, typically one that is unwelcome or unpleasant." },
+{ word: "wary", definition: "Feeling or showing caution about possible dangers or problems." },
+{ word: "xenodochial", definition: "Friendly to strangers." },
+{ word: "yearning", definition: "A feeling of intense longing for something." },
+{ word: "zealot", definition: "A person who is fanatical and uncompromising in pursuit of their religious, political, or other ideals." }
+];
+
+// DOM elements
+const wordCountInput = document.getElementById('word-count');
+const wordTypeSelect = document.getElementById('word-type');
+const syllableFilterSelect = document.getElementById('syllable-filter');
+const syllableCountInput = document.getElementById('syllable-count');
+const minLengthInput = document.getElementById('min-length');
+const maxLengthInput = document.getElementById('max-length');
+const startsWithInput = document.getElementById('starts-with');
+const endsWithInput = document.getElementById('ends-with');
+const wordSourceToggle = document.getElementById('word-source-toggle');
+const languageSelector = document.getElementById('language-selector');
+const generateButton = document.querySelector('#word-generator-form button');
+const generateText = document.getElementById('generate-text');
+const generateLoading = document.getElementById('generate-loading');
+const resultsContainer = document.getElementById('results-container');
+const resultsDiv = document.getElementById('results');
+const notification = document.getElementById('notification');
+const notificationText = document.getElementById('notification-text');
+
+// Special mode buttons
+const pictionaryMode = document.getElementById('pictionary-mode');
+const vocabularyMode = document.getElementById('vocabulary-mode');
+
+// Use case cards
+const useCaseCards = document.querySelectorAll('.use-case-card');
+
+// Current mode
+let currentMode = 'normal';
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+// Add event listeners
+document.getElementById('word-generator-form').addEventListener('submit', handleFormSubmit);
+pictionaryMode.addEventListener('click', () => setMode('pictionary'));
+vocabularyMode.addEventListener('click', () => setMode('vocabulary'));
+
+// Add event listeners to use case cards
+useCaseCards.forEach(card => {
+card.addEventListener('click', () => {
+const filter = card.getAttribute('data-filter');
+applyUseCaseFilter(filter);
+});
+});
+
+// Set initial values
+minLengthInput.value = 1;
+maxLengthInput.value = 15;
+syllableCountInput.value = 1;
+
+// Load ads after page has fully rendered
+setTimeout(loadAds, 2000);
+});
+
+// Function to load ads
+function loadAds() {
+// Check if adsbygoogle is already loaded
+if (typeof window.adsbygoogle === 'undefined') {
+// Load the AdSense script
+const adScript = document.createElement('script');
+adScript.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2708832535381203';
+adScript.async = true;
+adScript.crossOrigin = 'anonymous';
+document.head.appendChild(adScript);
+
+// Wait for script to load before creating ads
+adScript.onload = () => {
+// Give a bit more time for the containers to render properly
+setTimeout(initRotatingAds, 500);
+};
+} else {
+// Script already loaded, initialize rotating ads directly
+initRotatingAds();
+}
+}
+
+// Handle form submission
+function handleFormSubmit(e) {
+e.preventDefault();
+generateWords();
+}
+
+// Generate words based on current settings
+function generateWords() {
+// Show loading state
+generateText.style.display = 'none';
+generateLoading.style.display = 'inline-block';
+
+// Get form values
+const wordCount = parseInt(wordCountInput.value);
+const wordType = wordTypeSelect.value;
+const syllableFilter = syllableFilterSelect.value;
+const syllableCount = parseInt(syllableCountInput.value);
+const minLength = parseInt(minLengthInput.value);
+const maxLength = parseInt(maxLengthInput.value);
+const startsWith = startsWithInput.value.toLowerCase();
+const endsWith = endsWithInput.value.toLowerCase();
+const useLargeDictionary = wordSourceToggle.checked;
+const language = languageSelector.value;
+
+// Get the appropriate word list
+let wordList = [];
+
+if (currentMode === 'pictionary') {
+wordList = pictionaryWords.map(word => ({ word, syllables: countSyllables(word), length: word.length }));
+} else if (currentMode === 'vocabulary') {
+wordList = vocabularyWords.map(item => ({
+word: item.word,
+definition: item.definition,
+syllables: countSyllables(item.word),
+length: item.word.length
+}));
+} else {
+// Normal mode - get words from dictionary
+const dictionary = wordDictionaries[language] || wordDictionaries.en;
+const wordSource = useLargeDictionary ? dictionary.large : dictionary.small;
+
+if (wordType === 'all') {
+wordList = [
+...wordSource.nouns,
+...wordSource.verbs,
+...wordSource.adjectives
+];
+} else {
+wordList = [...wordSource[wordType]];
+}
+}
+
+// Filter words based on criteria
+let filteredWords = wordList.filter(word => {
+// Check length
+if (word.length < minLength || word.length > maxLength) {
+return false;
+}
+
+// Check syllable count
+if (syllableFilter !== 'any') {
+if (syllableFilter === 'exact' && word.syllables !== syllableCount) {
+return false;
+} else if (syllableFilter === 'less' && word.syllables >= syllableCount) {
+return false;
+} else if (syllableFilter === 'greater' && word.syllables <= syllableCount) {
+return false;
+}
+}
+
+// Check starting letter
+if (startsWith && !word.word.toLowerCase().startsWith(startsWith)) {
+return false;
+}
+
+// Check ending letter
+if (endsWith && !word.word.toLowerCase().endsWith(endsWith)) {
+return false;
+}
+
+return true;
+});
+
+// If no words match the criteria, show a notification
+if (filteredWords.length === 0) {
+showNotification('No words match your criteria. Please adjust your filters.');
+generateText.style.display = 'inline';
+generateLoading.style.display = 'none';
+return;
+}
+
+// Select random words
+const selectedWords = [];
+const usedIndices = new Set();
+
+while (selectedWords.length < wordCount && selectedWords.length < filteredWords.length) {
+const randomIndex = Math.floor(Math.random() * filteredWords.length);
+
+if (!usedIndices.has(randomIndex)) {
+usedIndices.add(randomIndex);
+selectedWords.push(filteredWords[randomIndex]);
+}
+}
+
+// Display results
+displayResults(selectedWords);
+
+// Reset loading state
+generateText.style.display = 'inline';
+generateLoading.style.display = 'none';
+
+// Show success notification
+showNotification(`Generated ${selectedWords.length} word${selectedWords.length !== 1 ? 's' : ''}!`);
+}
+
+// Display results
+function displayResults(words) {
+resultsDiv.innerHTML = '';
+resultsContainer.style.display = 'block';
+
+words.forEach(wordObj => {
+const wordItem = document.createElement('div');
+wordItem.className = 'word-item';
+
+if (currentMode === 'vocabulary' && wordObj.definition) {
+wordItem.innerHTML = `
+<div>${wordObj.word}</div>
+<div class="definition">${wordObj.definition}</div>
+`;
+} else {
+wordItem.textContent = wordObj.word;
+}
+
+resultsDiv.appendChild(wordItem);
+});
+
+// Scroll to results
+resultsContainer.scrollIntoView({ behavior: 'smooth' });
+}
+
+// Set mode
+function setMode(mode) {
+currentMode = mode;
+
+// Update UI
+if (mode === 'pictionary') {
+wordTypeSelect.value = 'noun';
+minLengthInput.value = 3;
+maxLengthInput.value = 10;
+showNotification('Pictionary mode activated! Generating drawable nouns.');
+} else if (mode === 'vocabulary') {
+wordTypeSelect.value = 'all';
+minLengthInput.value = 6;
+maxLengthInput.value = 12;
+showNotification('Vocabulary Builder mode activated! Generating educational words with definitions.');
+} else {
+showNotification('Normal mode activated!');
+}
+
+// Generate words
+generateWords();
+}
+
+// Apply use case filter
+function applyUseCaseFilter(filter) {
+switch (filter) {
+case 'pictionary':
+setMode('pictionary');
+break;
+case 'madlibs':
+wordTypeSelect.value = 'all';
+minLengthInput.value = 3;
+maxLengthInput.value = 8;
+showNotification('Mad Libs mode activated! Generating words for your story.');
+generateWords();
+break;
+case 'vocabulary':
+setMode('vocabulary');
+break;
+case 'business':
+wordTypeSelect.value = 'noun';
+minLengthInput.value = 5;
+maxLengthInput.value = 10;
+showNotification('Business mode activated! Generating words for brainstorming and naming.');
+generateWords();
+break;
+}
+}
+
+// Show notification
+function showNotification(message) {
+notificationText.textContent = message;
+notification.classList.add('show');
+
+setTimeout(() => {
+notification.classList.remove('show');
+}, 3000);
+}
+
+// Count syllables in a word (simplified algorithm)
+function countSyllables(word) {
+word = word.toLowerCase();
+if (word.length <= 3) {
+return 1;
+}
+
+word = word.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '');
+word = word.replace(/^y/, '');
+
+const matches = word.match(/[aeiouy]{1,2}/g);
+return matches ? matches.length : 1;
+}
+
+// Rotating Ads Function
+function initRotatingAds() {
+// Ad client ID
+const clientID = "ca-pub-2708832535381203";
+
+// Ad slots
+const topAdSlots = ["4330270745","6603449987","6709022070","6962542631","6170552754"];
+const bottomAdSlots = ["8902310269","5978981067","5204368716","1265123705","6325878694"];
+
+// Current indices
+let topIndex = 0;
+let bottomIndex = 0;
+
+// Get containers
+const topContainer = document.getElementById("top-ad-container");
+const bottomContainer = document.getElementById("bottom-ad-container");
+
+// Function to create and push a new ad
+function pushAd(container, slotID) {
+// Check if container is visible
+const width = container.offsetWidth;
+if (width > 0) {
+// Clear any existing content
+container.innerHTML = '';
+
+// Create a new ins element
+const ins = document.createElement("ins");
+ins.className = "adsbygoogle";
+ins.style.display = "block";
+ins.setAttribute("data-ad-client", clientID);
+ins.setAttribute("data-ad-slot", slotID);
+ins.setAttribute("data-ad-format", "auto");
+ins.setAttribute("data-full-width-responsive", "true");
+
+// Add the ins element to the container
+container.appendChild(ins);
+
+// Push the ad
+try {
+(adsbygoogle = window.adsbygoogle || []).push({});
+} catch(e) {
+console.error("AdSense push error:", e);
+}
+} else {
+// Retry after 500ms if container is not ready
+setTimeout(() => pushAd(container, slotID), 500);
+}
+}
+
+// Function to rotate top ad
+function rotateTopAd() {
+topIndex = (topIndex + 1) % topAdSlots.length;
+pushAd(topContainer, topAdSlots[topIndex]);
+}
+
+// Function to rotate bottom ad
+function rotateBottomAd() {
+bottomIndex = (bottomIndex + 1) % bottomAdSlots.length;
+pushAd(bottomContainer, bottomAdSlots[bottomIndex]);
+}
+
+// Initial push
+pushAd(topContainer, topAdSlots[topIndex]);
+pushAd(bottomContainer, bottomAdSlots[bottomIndex]);
+
+// Set rotation intervals (every 30 seconds)
+setInterval(rotateTopAd, 30000);
+setInterval(rotateBottomAd, 30000);
+}
+</script>
+</body>
+</html>
